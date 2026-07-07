@@ -1,0 +1,16 @@
+(***********************************)
+(* main.sd7: Start of program      *)
+(* Copyright (C): 2026; barankegnu *)
+(* SPDX-License-Identifier: GPLv3  *)
+(***********************************)
+
+$ include "seed7_05.s7i";
+  include "include.s7i";
+
+(**
+ *  START OF PROGRAM
+ *)
+const proc: main is func
+  begin
+    parseArgvProgram(argv(PROGRAM));
+  end func;

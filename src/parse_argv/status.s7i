@@ -1,0 +1,12 @@
+(***********************************)
+(* status.s7i: Exit status         *)
+(* Copyright (C): 2026; barankegnu *)
+(* SPDX-License-Identifier: LGPLv3 *)
+(***********************************)
+
+const integer: STATUS_OK                is 0;
+const integer: STATUS_ERR_ARGC          is 1;
+const integer: STATUS_ERR_ARGC_1        is 11;
+const integer: STATUS_ERR_ARGC_3_ARGV_1 is 31;
+const integer: STATUS_ERR_ARGC_3_ARGV_2 is 32;
+const integer: STATUS_ERR_ARGC_3_ARGV_3 is 33;

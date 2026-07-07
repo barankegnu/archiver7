@@ -1,0 +1,31 @@
+(***********************************)
+(* help.s7i: Print help            *)
+(* Copyright (C): 2026; barankegnu *)
+(* SPDX-License-Identifier: LGPLv3 *)
+(***********************************)
+
+(**
+ *  @param: status - Exit status.
+ *)
+const proc: help (ref integer: status) is func
+  begin
+    write("\n\tarchiver7 [-h|-c|-d] [--gzip|--zlib|...] path_to_file\n\n");
+    write("\t-h\tPrint help\n"    &
+          "\t-c\tCompress:\n"     &
+          "\t\t--gzip\n"          &
+          "\t\t--deflate\n"       &
+          "\t\t--packbits\n"      &
+          "\t\t--packbits-pdf\n\n"&
+          "\t-d\tDecompress:\n"   &
+          "\t\t--zlib\n"          &
+          "\t\t--gzip\n"          &
+          "\t\t--inflate\n"       &
+          "\t\t--lzma\n"          &
+          "\t\t--xz\n"            &
+          "\t\t--zstd\n"          &
+          "\t\t--bzip2\n"         &
+          "\t\t--packbits\n"      &
+          "\t\t--packbits-pdf\n" );
+    write("\n\tProgram exited: status " <& status <& "\n\n"); 
+    exit(status);
+  end func;

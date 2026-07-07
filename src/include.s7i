@@ -1,0 +1,7 @@
+(***********************************)
+(* include.s7i: Library for build  *)
+(* Copyright (C): 2026; barankegnu *)
+(* SPDX-License-Identifier: LGPLv3 *)
+(***********************************)
+
+include "parse_argv/include.s7i";

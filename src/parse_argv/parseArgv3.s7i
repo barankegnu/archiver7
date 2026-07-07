@@ -1,0 +1,21 @@
+(**********************************************)
+(* parseArgv3.s7i: Parse 3rd argument's value *)
+(* Copyright (C): 2026; barankegnu            *)
+(* SPDX-License-Identifier: LGPLv3            *)
+(**********************************************)
+
+include "osfiles.s7i";
+
+(**
+ *  @param: argv - Arguments' values.
+ *)
+const proc: parseArgv3 (ref array string: argv) is func
+  begin
+    case fileTypeSL(argv[3]) of
+      when {FILE_ABSENT}:  write("\n\tA component of path does not exist\n");
+        help(STATUS_ERR_ARGC_3_ARGV_3);
+      when {FILE_UNKNOWN}: write("\n\tFile exists but has an unknown type\n");
+        help(STATUS_ERR_ARGC_3_ARGV_3);
+      otherwise:           write("\n\tParsing argumets: OK\n\n");
+    end case;
+  end func;
