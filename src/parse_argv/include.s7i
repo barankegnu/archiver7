@@ -4,8 +4,10 @@
 (* SPDX-License-Identifier: LGPLv3 *)
 (***********************************)
 
-include "help.s7i";
-include "status.s7i";
+# global
+include "parsingStatus.s7i";
+
+include "writeHelp.s7i";
 include "parseArgv3.s7i";
 include "parseArgv2.s7i";
-include "parseArgvProgram.s7i";
+include "parseArgv1.s7i";

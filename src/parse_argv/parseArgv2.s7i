@@ -1,36 +1,36 @@
 (**********************************************)
-(* parseArgv2.s7i: Parse 2rd argument's value *)
+(* parseArgv2.s7i: Parse 2nd argument's value *)
 (* Copyright (C): 2026; barankegnu            *)
 (* SPDX-License-Identifier: LGPLv3            *)
 (**********************************************)
 
 (**
- *  @param: argv - Arguments' values.
+ *  @param:
+ *    argv - Arguments' values.
  *)
 const proc: parseArgv2 (ref array string: argv) is func
   begin
     case argv[1] of
       when {"-c"}:
         case argv[2] of
-          when {"--gzip"}        |
-               {"--deflate"}     |
-               {"--packbits"}    |
+          when {"--gzip"        }|
+               {"--deflate"     }|
+               {"--packbits"    }|
                {"--packbits-pdf"}: parseArgv3(argv);
-          otherwise:               help(STATUS_ERR_ARGC_3_ARGV_2);
+          otherwise:               writeHelp; parsingStatus:=132; 
         end case;
-      when {"-d"}:
+      otherwise:
         case argv[2] of
-          when {"--zlib"}        |
-               {"--gzip"}        |
-               {"--inflate"}     | 
-               {"--lzma"}        |
-               {"--xz"}          |
-               {"--zstd"}        |
-               {"--bzip2"}       |
-               {"--packbits"}    |
+          when {"--zlib"        }|
+               {"--gzip"        }|
+               {"--inflate"     }| 
+               {"--lzma"        }|
+               {"--xz"          }|
+               {"--zstd"        }|
+               {"--bzip2"       }|
+               {"--packbits"    }|
                {"--packbits-pdf"}: parseArgv3(argv);
-          otherwise:               help(STATUS_ERR_ARGC_3_ARGV_2);
+          otherwise:               writeHelp; parsingStatus:=132;
         end case;
-      otherwise:                   help(STATUS_ERR_ARGC_3_ARGV_1);
     end case;
   end func;

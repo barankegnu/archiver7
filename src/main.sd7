@@ -8,9 +8,12 @@ $ include "seed7_05.s7i";
   include "include.s7i";
 
 (**
- *  START OF PROGRAM
+ *  global:
+ *    .../parsingStatus.s7i
  *)
 const proc: main is func
   begin
-    parseArgvProgram(argv(PROGRAM));
+    writeln("Parsing arguments' values...");
+    parseArgv1(argv(PROGRAM));
+    writeln("Parsing status is " <& pStatusIntStr[parsingStatus]);
   end func;

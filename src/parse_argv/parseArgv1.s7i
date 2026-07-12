@@ -1,0 +1,27 @@
+(**********************************************)
+(* parseArgv1.s7i: Parse 1st argument's value *)
+(* Copyright (C): 2026; barankegnu            *)
+(* SPDX-License-Identifier: LGPLv3            *)
+(**********************************************)
+
+(**
+ *  @param:
+ *    argv - Arguments' values.
+ *)
+const proc: parseArgv1 (ref array string: argv) is func
+  begin
+    case length(argv) of
+      when {1}:
+        case argv[1] of
+          when {"-h"}: writeHelp;
+          otherwise:   writeHelp; parsingStatus:=111;
+        end case;
+      when {3}:
+        case argv[1] of
+          when {"-c"}|
+               {"-d"}: parseArgv2(argv);
+          otherwise:   writeHelp; parsingStatus:=131;
+        end case;
+      otherwise:       writeHelp; parsingStatus:=100;
+    end case;
+  end func;

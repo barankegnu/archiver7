@@ -7,15 +7,13 @@
 include "osfiles.s7i";
 
 (**
- *  @param: argv - Arguments' values.
+ *  @param:
+ *    argv - Arguments' values.
  *)
 const proc: parseArgv3 (ref array string: argv) is func
   begin
     case fileTypeSL(argv[3]) of
-      when {FILE_ABSENT}:  write("\n\tA component of path does not exist\n");
-        help(STATUS_ERR_ARGC_3_ARGV_3);
-      when {FILE_UNKNOWN}: write("\n\tFile exists but has an unknown type\n");
-        help(STATUS_ERR_ARGC_3_ARGV_3);
-      otherwise:           write("\n\tParsing argumets: OK\n\n");
+      when {FILE_ABSENT}:  writeHelp; parsingStatus:=133; writeln("A component of path does not exist");
+      when {FILE_UNKNOWN}: writeHelp; parsingStatus:=133; writeln("File exists but has an unknown type");
     end case;
   end func;

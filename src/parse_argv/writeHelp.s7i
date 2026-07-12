@@ -1,0 +1,37 @@
+(***********************************)
+(* writeHelp.s7i: Write help usage *)
+(* Copyright (C): 2026; barankegnu *)
+(* SPDX-License-Identifier: LGPLv3 *)
+(***********************************)
+
+const proc: writeHelp is func
+  begin
+    write(
+          "\n"                                                     &
+          "ARCHIVER7 Version 0.1.0 Copyright (C) 2026 barankegnu\n"&
+          "usage: archiver7 [option1] [option2] <file>\n"          &
+          "\n"                                                     &
+          "Option1:\n"                                             &
+          "  -h  Write Archiver7 usage.\n"                         &
+          "  -c  Compress data.\n"                                 &
+          "  -d  Decompress data.\n"                               &
+          "\n"                                                     &
+          "Option2:\n"                                             &
+          "  [option1]=-c:\n"                                      &
+          "    --gzip\n"                                           &
+          "    --deflate\n"                                        &
+          "    --packbits\n"                                       &
+          "    --packbits-pdf\n"                                   &
+          "  [option1]=-d:\n"                                      &
+          "    --zlib\n"                                           &
+          "    --gzip\n"                                           &
+          "    --inflate\n"                                        &
+          "    --lzma\n"                                           &
+          "    --xz\n"                                             &
+          "    --zstd\n"                                           &
+          "    --bzip2\n"                                          &
+          "    --packbits\n"                                       &
+          "    --packbits-pdf\n"                                   &
+          "\n"
+    );
+  end func;

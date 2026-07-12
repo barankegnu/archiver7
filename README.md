@@ -1,82 +1,77 @@
 # archiver7
 
-A command-line archive/compression tool written in [Seed7](https://seed7.sourceforge.net/).
+Seed7-based archiver tool — compress and decompress data using various algorithms.
 
-**Status:** Early development — argument parsing is implemented; compression/decompression logic is not yet written.
+## Prerequisites — Seed7
 
-## Prerequisites
-
-- [Seed7 compiler (`s7c`)](https://github.com/ThomasMertes/seed7) on `PATH`.
-- If `s7c` is missing, run `Build_Seed7.sh` to clone, build, and install upstream Seed7:
+`archiver7` is written in [Seed7](https://github.com/ThomasMertes/seed7) — the `s7c` compiler
+must be installed and on `PATH`. To build and install Seed7 from source, run:
 
 ```sh
 ./Build_Seed7.sh
 ```
 
+This clones [the upstream seed7 repo](https://github.com/ThomasMertes/seed7), builds the
+interpreter (`s7`), the compiler (`s7c`), the utility suite (`tar7`, `diff7`, etc.), runs
+the test suite, and installs everything to `/usr/local/bin/`.
+
 ## Build
 
-### Release
+All build commands run from `src/`.
 
 ```sh
-cd src && ./s7c.sh
+cd src
+./s7c.sh          # release build → ../bin/archiver7
+./dbg.sh          # debug build   → ../bin/archiver7
 ```
 
-Produces `bin/archiver7` with full optimization (`-O3 -oc3 -w0`).
+Both scripts compile `main.sd7` via `s7c`. Flags used:
 
-### Debug
+| Build | Flags |
+|---|---|
+| Release | `-O3 -flto -oc3 -w2` |
+| Debug   | `-O3 -flto -oc3 -w2 -e -g-debug_c -p -tefs` |
 
-```sh
-cd src && ./dbg.sh
-```
-
-Same binary with runtime checks and debug symbols (`-O1 -oc0 -w2 -e -g-debug_c`).
+Same as release but with `-e -g-debug_c -p -tefs` added for runtime checks, debug symbols, profiling, and trace execution.
 
 ## Usage
 
 ```
-archiver7 [-h|-c|-d] [--gzip|--zlib|...] path_to_file
+archiver7 -h
+archiver7 -c <algorithm> <file>
+archiver7 -d <algorithm> <file>
 ```
 
-| Flag | Description |
-|------|-------------|
-| `-h` | Print help and exit |
-| `-c` | Compress a file (see algorithms below) |
-| `-d` | Decompress a file (see algorithms below) |
+Option1:
+- `-h` — Write archiver7 usage.
+- `-c` — Compress data.
+- `-d` — Decompress data.
 
-### Compress algorithms (`-c`)
+**Compression algorithms** (`-c`):
+`--gzip`, `--deflate`, `--packbits`, `--packbits-pdf`
 
-- `--gzip`
-- `--deflate`
-- `--packbits`
-- `--packbits-pdf`
+**Decompression algorithms** (`-d`):
+`--zlib`, `--gzip`, `--inflate`, `--lzma`, `--xz`, `--zstd`, `--bzip2`,
+`--packbits`, `--packbits-pdf`
 
-### Decompress algorithms (`-d`)
+## Parsing status
 
-- `--zlib`
-- `--gzip`
-- `--inflate`
-- `--lzma`
-- `--xz`
-- `--zstd`
-- `--bzip2`
-- `--packbits`
-- `--packbits-pdf`
-
-## Exit status
+After argument validation the program prints a status code:
 
 | Code | Meaning |
-|------|---------|
-| 0   | Success |
-| 1   | Wrong number of arguments |
-| 11  | Single argument is not `-h` |
-| 31  | First argument is not `-c` or `-d` |
-| 32  | Second argument is not a recognized algorithm |
-| 33  | File path does not exist or has an unknown type |
+|---|---|
+| `0`   | OK — arguments valid |
+| `100` | Error — unexpected argument count |
+| `111` | Error — 1 argument given, value not `-h` |
+| `131` | Error — 3 arguments given, arg[1] not `-c` or `-d` |
+| `132` | Error — 3 arguments given, arg[2] not a known algorithm |
+| `133` | Error — 3 arguments given, arg[3] file does not exist |
+
+If the status is non-zero, `writeHelp` is also called (equivalent to `-h`).
 
 ## License
 
 Copyright (C) 2026 barankegnu.
 
-- `src/main.sd7` — GPLv3 (or later). See `src/COPYING`.
-- All other source files — LGPLv3 (or later). See `src/LGPL`.
-- Build scripts — unlicensed (public-domain equivalent).
+- Program (`src/main.sd7`): **GPL v3** (see `src/COPYING`)
+- Library/includes (`*.s7i` under `src/` and `src/parse_argv/`): **LGPL v3** (see `src/LGPL`)

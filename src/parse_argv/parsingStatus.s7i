@@ -1,0 +1,15 @@
+(*************************************)
+(* parsingStatus.s7i: Parsing status *)
+(* Copyright (C): 2026; barankegnu   *)
+(* SPDX-License-Identifier: LGPLv3   *)
+(*************************************)
+
+var   integer:               parsingStatus is 0;
+const hash [integer] string: pStatusIntStr is [](
+                                                 [0  :"OKEY"                          ],
+                                                 [100:"ERROR_ARGUMENT_COUNT"          ],
+                                                 [111:"ERROR_ARGUMENT_COUNT_1_VALUE_1"],
+                                                 [131:"ERROR_ARGUMENT_COUNT_3_VALUE_1"],
+                                                 [132:"ERROR_ARGUMENT_COUNT_3_VALUE_2"],
+                                                 [133:"ERROR_ARGUMENT_COUNT_3_VALUE_3"]
+                                                );
